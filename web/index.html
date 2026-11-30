@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-type="software" data-site-kind="software" data-radius="soft">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0d14">
+  <meta name="description" content="Weiru 本機公文管理程式，用於登錄、查詢與追蹤收文進度。">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <title>Weiru 公文管理</title>
+  <link rel="stylesheet" href="./app.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主要導覽">
+      <a class="brand" href="#main" aria-label="Weiru 公文管理首頁">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-copy"><strong>Weiru</strong><small>公文管理</small></span>
+      </a>
+      <p class="nav-label">工作區</p>
+      <nav class="primary-nav">
+        <button class="nav-link is-active" type="button" data-view="register" aria-current="page"><span class="nav-symbol" aria-hidden="true">＋</span><span>收文登記</span></button>
+        <button class="nav-link" type="button" data-view="search"><span class="nav-symbol search-symbol" aria-hidden="true"></span><span>查詢與調閱</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="local-status"><span class="status-dot" aria-hidden="true"></span>資料儲存於本機</span>
+        <span class="sidebar-caption">Weiru documents</span>
+      </div>
+    </aside>
+
+    <main id="main" class="main-content">
+      <header class="topbar">
+        <div class="topbar-left"><div class="breadcrumb"><span>Weiru</span><span class="crumb-separator" aria-hidden="true">/</span><strong id="current-section">收文登記</strong></div><time id="today-label"></time></div>
+        <div class="topbar-right"><div class="display-settings" aria-label="顯示設定"><div class="setting-group"><label for="theme-mode">外觀</label><select id="theme-mode" aria-label="色彩外觀"><option value="system">依系統</option><option value="light">淺色</option><option value="dark">深色</option></select></div><span class="setting-divider" aria-hidden="true"></span><div class="font-size-control" aria-label="字體大小"><button type="button" id="font-smaller" aria-label="縮小字體"><span aria-hidden="true">A</span><span class="font-size-sign" aria-hidden="true">−</span></button><span id="font-size-label" aria-live="polite">100%</span><button type="button" id="font-larger" aria-label="放大字體"><span aria-hidden="true">A</span><span class="font-size-sign" aria-hidden="true">+</span></button></div></div><span class="avatar" aria-hidden="true">文</span></div>
+      </header>
+
+      <section class="workspace-view is-visible" id="view-register" aria-labelledby="register-title">
+        <div class="page-heading">
+          <div><h1 id="register-title">登錄收文</h1><p class="page-description">填寫來文資訊，建立一筆新的收文紀錄。</p></div>
+          <div class="heading-meta" id="database-status"><span class="live-indicator" aria-hidden="true"></span>本機資料庫</div>
+        </div>
+
+        <form id="document-form" class="form-card" novalidate>
+          <div class="card-heading"><div><h2>收文資料</h2><p>標示 <span class="required-mark">＊</span> 的欄位為必填</p></div></div>
+          <div class="form-grid">
+            <div class="field"><label for="received_date">收文日期 <span class="required-mark">＊</span></label><input type="date" id="received_date" name="received_date" required></div>
+            <div class="field"><label for="internal_doc_no">收文字號 <span class="required-mark">＊</span></label><input id="internal_doc_no" name="internal_doc_no" placeholder="輸入收文字號" required autocomplete="off"></div>
+            <div class="field"><label for="sender_doc_no">來文字號</label><input id="sender_doc_no" name="sender_doc_no" placeholder="輸入來文機關字號" autocomplete="off"></div>
+            <div class="field"><label for="agency_name">來文單位 <span class="required-mark">＊</span></label><input id="agency_name" name="agency_name" list="agency-list" placeholder="選擇或輸入單位名稱" required autocomplete="organization"><datalist id="agency-list"></datalist></div>
+            <div class="field"><label for="staff_name">承辦人</label><input id="staff_name" name="staff_name" list="staff-list" placeholder="選擇或輸入承辦人" autocomplete="name"><datalist id="staff-list"></datalist></div>
+            <div class="field"><label for="category_name">分類計畫</label><input id="category_name" name="category_name" list="category-list" placeholder="選擇或輸入分類計畫"><datalist id="category-list"></datalist></div>
+            <div class="field"><label for="copy_type">正副本</label><select id="copy_type" name="copy_type"><option>正本</option><option>副本</option><option>抄件</option></select></div>
+            <div class="field"><label for="handling_method">處理方式</label><select id="handling_method" name="handling_method"><option>未處理</option><option>存查</option><option>函覆</option><option>轉發</option><option>會辦</option><option>其他</option></select></div>
+            <div class="field field-wide"><label for="subject">公文主旨 <span class="required-mark">＊</span></label><textarea id="subject" name="subject" rows="3" placeholder="輸入公文完整主旨" required></textarea></div>
+            <div class="field field-wide"><label for="remarks">備註</label><input id="remarks" name="remarks" placeholder="會辦單位、限期回覆或其他說明"></div>
+          </div>
+          <div class="form-footer"><p id="register-message" class="form-message" role="status" aria-live="polite"></p><div class="form-actions"><button class="button button-secondary" id="reset-form" type="reset">清除欄位</button><button class="button button-primary" id="save-document" type="submit">登錄收文<span class="button-arrow" aria-hidden="true">↗</span></button></div></div>
+        </form>
+        <div class="privacy-note">資料只儲存在這部電腦的 SQLite 資料庫中</div>
+      </section>
+
+      <section class="workspace-view" id="view-search" aria-labelledby="search-title" hidden>
+        <div class="page-heading search-heading"><div><h1 id="search-title">查詢與調閱</h1><p class="page-description">搜尋來文、檢視辦理狀態，並維護公文紀錄。</p></div><div class="heading-actions"><button class="button button-secondary export-button" id="print-report" type="button"><span aria-hidden="true">▤</span> 列印報表</button><button class="button button-secondary export-button" id="export-pdf" type="button"><span aria-hidden="true">↓</span> 另存 PDF</button><button class="button button-secondary export-button" id="export-csv" type="button"><span aria-hidden="true">⇩</span> 匯出 CSV</button></div></div>
+        <section id="report-print-area" class="report-print-area" aria-hidden="true"><header class="report-print-heading"><h1>公文調閱報表</h1><p id="report-print-meta"></p></header><table id="report-table" class="report-table"><thead id="report-table-head"></thead><tbody id="report-table-body"></tbody></table></section>
+        <section class="overdue-panel" id="overdue-panel" hidden aria-labelledby="overdue-title"><div class="overdue-heading"><span class="overdue-symbol" aria-hidden="true">!</span><div><h2 id="overdue-title">待處理逾期公文</h2><p id="overdue-description"></p></div><span class="overdue-count" id="overdue-count">0</span></div><ul id="overdue-list" class="overdue-list"></ul></section>
+        <section class="records-panel" aria-label="公文紀錄">
+          <div class="filter-toolbar">
+            <label class="search-field" for="search-keyword"><span class="search-symbol" aria-hidden="true"></span><input id="search-keyword" type="search" placeholder="搜尋主旨、字號、單位或備註" autocomplete="off"></label>
+            <label class="filter-control"><span class="visually-hidden">結案狀態</span><select id="search-archived"><option value="">所有狀態</option><option value="0">未結案</option><option value="1">已結案</option><option value="overdue">逾期未結案</option></select></label>
+            <label class="filter-control date-filter"><span class="visually-hidden">收文日期</span><input id="search-date" type="date" aria-label="依收文日期篩選"></label>
+            <button class="button button-secondary clear-filters" id="clear-filters" type="button">清除篩選</button>
+          </div>
+          <div class="records-toolbar"><p id="result-summary" aria-live="polite">正在載入紀錄…</p><button class="text-button" id="refresh-records" type="button"><span aria-hidden="true">↻</span> 重新整理</button></div>
+          <div class="table-wrap"><table class="records-table"><thead><tr><th scope="col">收文日期</th><th scope="col">收文字號</th><th scope="col">來文單位</th><th scope="col">來文字號</th><th scope="col">承辦人</th><th scope="col">公文主旨</th><th scope="col">類型</th><th scope="col">處理方式</th><th scope="col">分類計畫</th><th scope="col">狀態</th><th scope="col"><span class="visually-hidden">操作</span></th></tr></thead><tbody id="records-body"><tr><td class="table-state" colspan="11">正在載入紀錄…</td></tr></tbody></table></div>
+          <div id="records-error" class="inline-error" role="alert" hidden></div>
+        </section>
+        <footer class="database-footer"><span>資料庫位置</span><code id="database-path">讀取中…</code><button id="copy-db-path" class="text-button" type="button">複製位置</button></footer>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="report-dialog" class="report-dialog" aria-labelledby="report-dialog-title">
+    <form id="report-form">
+      <div class="dialog-heading"><h2 id="report-dialog-title">報表設定</h2><button class="icon-button" type="button" data-close-report aria-label="關閉報表設定">×</button></div>
+      <fieldset class="report-options"><legend>資料範圍</legend><label class="report-option"><input type="radio" name="report-scope" value="filtered" checked><span><strong>目前篩選結果</strong><small>依查詢頁面上的條件輸出</small></span></label><label class="report-option"><input type="radio" name="report-scope" value="all"><span><strong>全部紀錄</strong><small>輸出資料庫內所有公文</small></span></label></fieldset>
+      <fieldset class="report-options"><legend>附加欄位</legend><label class="report-option"><input type="checkbox" name="include-days"><span><strong>辦理天數</strong></span></label><label class="report-option"><input type="checkbox" name="include-remarks"><span><strong>備註</strong></span></label></fieldset>
+      <p id="report-message" class="form-message" role="status" aria-live="polite"></p>
+      <div class="dialog-actions"><button class="button button-secondary" type="button" data-close-report>取消</button><button class="button button-primary" id="run-report" type="submit">繼續</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="edit-dialog" class="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form" novalidate>
+      <div class="dialog-heading"><div><h2 id="edit-title">編輯公文</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="關閉編輯視窗">×</button></div>
+      <input type="hidden" id="edit_doc_id" name="doc_id">
+      <div class="form-grid dialog-grid">
+        <div class="field"><label for="edit_received_date">收文日期 <span class="required-mark">＊</span></label><input type="date" id="edit_received_date" name="received_date" required></div>
+        <div class="field"><label for="edit_internal_doc_no">收文字號 <span class="required-mark">＊</span></label><input id="edit_internal_doc_no" name="internal_doc_no" required></div>
+        <div class="field"><label for="edit_sender_doc_no">來文字號</label><input id="edit_sender_doc_no" name="sender_doc_no"></div>
+        <div class="field"><label for="edit_agency_name">來文單位 <span class="required-mark">＊</span></label><input id="edit_agency_name" name="agency_name" list="agency-list" required></div>
+        <div class="field"><label for="edit_staff_name">承辦人</label><input id="edit_staff_name" name="staff_name" list="staff-list"></div>
+        <div class="field"><label for="edit_category_name">分類計畫</label><input id="edit_category_name" name="category_name" list="category-list"></div>
+        <div class="field"><label for="edit_copy_type">正副本</label><select id="edit_copy_type" name="copy_type"><option>正本</option><option>副本</option><option>抄件</option></select></div>
+        <div class="field"><label for="edit_handling_method">處理方式</label><select id="edit_handling_method" name="handling_method"><option>未處理</option><option>存查</option><option>函覆</option><option>轉發</option><option>會辦</option><option>其他</option></select></div>
+        <div class="field field-wide"><label for="edit_subject">公文主旨 <span class="required-mark">＊</span></label><textarea id="edit_subject" name="subject" rows="3" required></textarea></div>
+        <div class="field field-wide"><label for="edit_remarks">備註</label><input id="edit_remarks" name="remarks"></div>
+      </div>
+      <p id="edit-message" class="form-message" role="alert" aria-live="polite"></p>
+      <div class="dialog-actions"><button class="button button-secondary" type="button" data-close-dialog>取消</button><button class="button button-primary" id="save-edit" type="submit">儲存異動<span class="button-arrow" aria-hidden="true">↗</span></button></div>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog" class="confirm-dialog" aria-labelledby="delete-title"><form method="dialog"><span class="confirm-mark" aria-hidden="true">!</span><h2 id="delete-title">刪除這筆公文</h2><p id="delete-copy">刪除後無法復原。</p><div class="dialog-actions"><button class="button button-secondary" value="cancel">取消</button><button class="button button-danger" id="confirm-delete" value="confirm">永久刪除</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
